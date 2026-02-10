@@ -1,0 +1,740 @@
+{% extends "./base.html" %}
+{% comment %} {% static "base.html" %} {% endcomment %}
+{% comment %} {% load static %}
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Modern Blog Template with Beautiful Design" />
+    <meta name="author" content="Your Name" />
+    <title>Modern Blog - Beautiful & Clean Design</title>
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/blog/" />
+    <script src={% static "js/color-modes.js"%}></script>
+    <link href={% static "css/bootstrap.min.css" %} rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    {% comment %} <link href={% static "css/blog.css"%} rel="stylesheet" /> {% endcomment %}
+    
+    {% comment %} <style>
+      :root {
+        --primary-color: #6366f1;
+        --secondary-color: #8b5cf6;
+        --accent-color: #ec4899;
+        --dark-bg: #0f172a;
+        --light-bg: #f8fafc;
+        --text-primary: #1e293b;
+        --text-secondary: #64748b;
+        --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text-primary);
+        background: var(--light-bg);
+        line-height: 1.6;
+      }
+
+      /* Header Styles */
+      .modern-header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1.5rem 0;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+      }
+
+      .blog-logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        font-weight: 900;
+        background: var(--gradient-1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-decoration: none;
+        transition: transform 0.3s ease;
+        display: inline-block;
+      }
+
+      .blog-logo:hover {
+        transform: scale(1.05);
+      }
+
+      .header-btn {
+        padding: 0.6rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 500;
+        border: 2px solid var(--primary-color);
+        color: var(--primary-color);
+        transition: all 0.3s ease;
+      }
+
+      .header-btn:hover {
+        background: var(--primary-color);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+      }
+
+      /* Navigation */
+      .modern-nav {
+        background: white;
+        padding: 1rem 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      }
+
+      .nav-item {
+        margin: 0 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        color: var(--text-secondary);
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .nav-item:hover, .nav-item.active {
+        background: rgba(99, 102, 241, 0.1);
+        color: var(--primary-color);
+        transform: translateY(-2px);
+      }
+
+      /* Hero Section */
+      .hero-section {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 3rem;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        height: 500px;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.9) 0%, rgba(139, 92, 246, 0.8) 100%);
+        display: flex;
+        align-items: center;
+        padding: 3rem;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        color: white;
+      }
+
+      .hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .hero-description {
+        font-size: 1.25rem;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        opacity: 0.95;
+      }
+
+      .hero-btn {
+        padding: 1rem 2.5rem;
+        background: white;
+        color: var(--primary-color);
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .hero-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        color: var(--primary-color);
+      }
+
+      /* Featured Posts */
+      .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: var(--gradient-1);
+        border-radius: 2px;
+      }
+
+      .featured-card {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+        border: none;
+        background: white;
+        height: 100%;
+      }
+
+      .featured-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      }
+
+      .featured-card-img {
+        height: 250px;
+        object-fit: cover;
+        width: 100%;
+        transition: transform 0.4s ease;
+      }
+
+      .featured-card:hover .featured-card-img {
+        transform: scale(1.1);
+      }
+
+      .featured-card-body {
+        padding: 2rem;
+      }
+
+      .post-category {
+        display: inline-block;
+        padding: 0.4rem 1rem;
+        background: var(--gradient-1);
+        color: white;
+        border-radius: 50px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .post-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: var(--text-primary);
+      }
+
+      .post-meta {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        margin-bottom: 1rem;
+      }
+
+      .post-excerpt {
+        color: var(--text-secondary);
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+      }
+
+      .read-more {
+        color: var(--primary-color);
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: gap 0.3s ease;
+      }
+
+      .read-more:hover {
+        gap: 1rem;
+      }
+
+      /* Blog Posts */
+      .blog-article {
+        background: white;
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+        margin-bottom: 2rem;
+      }
+
+      .blog-article h2 {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+      }
+
+      .blog-article h3 {
+        font-family: 'Playfair Display', serif;
+        color: var(--text-primary);
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+      }
+
+      /* Sidebar */
+      .sidebar-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+        margin-bottom: 2rem;
+      }
+
+      .sidebar-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: var(--text-primary);
+      }
+
+      .recent-post-item {
+        display: flex;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .recent-post-item:hover {
+        background: rgba(99, 102, 241, 0.05);
+        padding-left: 1rem;
+        border-radius: 10px;
+      }
+
+      .recent-post-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 10px;
+        object-fit: cover;
+      }
+
+      .recent-post-title {
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.25rem;
+        font-size: 0.95rem;
+      }
+
+      .recent-post-date {
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+      }
+
+      /* Footer */
+      .modern-footer {
+        background: var(--dark-bg);
+        color: white;
+        padding: 3rem 0 1.5rem;
+        margin-top: 5rem;
+      }
+
+      .footer-link {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-link:hover {
+        color: white;
+      }
+
+      /* Theme Toggle */
+      .theme-toggle {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 1500;
+        background: var(--gradient-1);
+        border: none;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        transition: all 0.3s ease;
+      }
+
+      .theme-toggle:hover {
+        transform: scale(1.1) rotate(15deg);
+        box-shadow: 0 15px 40px rgba(99, 102, 241, 0.5);
+      }
+
+      /* Pagination */
+      .pagination-modern {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin: 3rem 0;
+      }
+
+      .pagination-btn {
+        padding: 0.75rem 2rem;
+        border-radius: 50px;
+        border: 2px solid var(--primary-color);
+        color: var(--primary-color);
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .pagination-btn:hover:not(.disabled) {
+        background: var(--primary-color);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+      }
+
+      .pagination-btn.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2rem;
+        }
+
+        .section-title {
+          font-size: 1.75rem;
+        }
+
+        .hero-section {
+          height: 400px;
+        }
+
+        .blog-article {
+          padding: 1.5rem;
+        }
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in-up {
+        animation: fadeInUp 0.6s ease-out;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--gradient-1);
+        border-radius: 5px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--secondary-color);
+      }
+    </style> {% endcomment %}
+  {% comment %} </head> {% endcomment %} 
+
+  {% comment %} {% block content %}
+  <body>
+    <!-- Theme Toggle SVG Symbols -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="check2" viewBox="0 0 16 16">
+        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path>
+      </symbol>
+      <symbol id="circle-half" viewBox="0 0 16 16">
+        <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path>
+      </symbol>
+      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+        <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path>
+        <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path>
+      </symbol>
+      <symbol id="sun-fill" viewBox="0 0 16 16">
+        <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path>
+      </symbol>
+      <symbol id="chevron-right" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"></path>
+      </symbol>
+    </svg>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle btn" id="bd-theme" type="button" aria-label="Toggle theme">
+      <svg class="bi" width="24" height="24" fill="white">
+        <use href="#circle-half"></use>
+      </svg>
+    </button>
+
+    <!-- Header -->
+    <header class="modern-header">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-4">
+            <a href="#" class="text-secondary text-decoration-none fw-500">Subscribe</a>
+          </div>
+          <div class="col-4 text-center">
+            <a href="#" class="blog-logo">ModernBlog</a>
+          </div>
+          <div class="col-4 d-flex justify-content-end align-items-center gap-3">
+            <a href="#" aria-label="Search">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+            </a>
+            <a href="#" class="header-btn text-decoration-none">Sign up</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="modern-nav">
+      <div class="container">
+        <div class="d-flex justify-content-center flex-wrap">
+          <a href="#" class="nav-item active">World</a>
+          {% for cat in categories %}
+          <a href="#" class="nav-item">{{cat.category_name}}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+      <!-- Hero Section -->
+      {% for feature in feature %}
+      {% if forloop.first %}
+      <div class="hero-section fade-in-up" style="background-image: url('{{ feature.featured_image.url }}'); background-size: cover; background-position: center;">
+        <div class="hero-overlay">
+          <div class="hero-content">
+            <h1 class="hero-title">{{feature.title}}</h1>
+            <p class="hero-description">{{feature.blog_body | truncatewords:25}}</p>
+            <a href="#" class="hero-btn">Continue reading →</a>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+
+      <!-- Featured Posts -->
+      <div class="my-5">
+        <h2 class="section-title">Featured Stories</h2>
+        <div class="row g-4 mt-3">
+          {% for post in feature %}
+          {% if not forloop.first %}
+          <div class="col-md-6">
+            <div class="featured-card">
+              <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="featured-card-img">
+              <div class="featured-card-body">
+                <span class="post-category">Featured</span>
+                <h3 class="post-title">{{post.title}}</h3>
+                <div class="post-meta">
+                  <span>{{post.created_at | timesince}} ago</span>
+                </div>
+                <p class="post-excerpt">
+                  Discover compelling insights and captivating stories that matter. Dive deep into the narrative that shapes our world.
+                </p>
+                <a href="#" class="read-more">
+                  Read article →
+                </a>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Main Content Grid -->
+      <div class="row g-5 mt-4">
+        <!-- Articles Column -->
+        <div class="col-lg-8">
+          <h2 class="section-title mb-4">Latest Articles</h2>
+
+          <article class="blog-article">
+            <h2 class="display-5 mb-3">The Future of Web Design</h2>
+            <p class="post-meta text-muted">January 15, 2024 by <a href="#" class="text-decoration-none">Sarah Johnson</a></p>
+            <p>
+              Explore the cutting-edge trends reshaping the digital landscape. From minimalist aesthetics to immersive experiences, 
+              discover how modern design principles are transforming the way we interact with the web.
+            </p>
+            <hr class="my-4" />
+            <p>
+              In today's fast-paced digital world, creating engaging and accessible web experiences has never been more critical. 
+              This comprehensive guide explores the intersection of beautiful design and functional excellence.
+            </p>
+            <h3>Key Design Principles</h3>
+            <p>Modern web design embraces several core principles that elevate user experience:</p>
+            <ul class="my-3">
+              <li>Visual hierarchy and intentional white space</li>
+              <li>Responsive layouts that adapt seamlessly</li>
+              <li>Accessible color contrast and typography</li>
+            </ul>
+          </article>
+
+          <article class="blog-article">
+            <h2 class="display-5 mb-3">Mastering Content Strategy</h2>
+            <p class="post-meta text-muted">January 10, 2024 by <a href="#" class="text-decoration-none">Michael Chen</a></p>
+            <p>
+              Learn how to craft compelling narratives that resonate with your audience. A well-executed content strategy 
+              bridges the gap between your brand's message and your readers' needs.
+            </p>
+          </article>
+
+          <article class="blog-article">
+            <h2 class="display-5 mb-3">Building for Performance</h2>
+            <p class="post-meta text-muted">January 5, 2024 by <a href="#" class="text-decoration-none">Emma Williams</a></p>
+            <p>
+              Speed matters. Discover optimization techniques that ensure your website loads instantly, 
+              providing users with the smooth, responsive experience they expect.
+            </p>
+          </article>
+
+          <!-- Pagination -->
+          <nav class="pagination-modern">
+            <a href="#" class="pagination-btn">← Older</a>
+            <a href="#" class="pagination-btn disabled" aria-disabled="true">Newer →</a>
+          </nav>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+          <div class="position-sticky" style="top: 100px">
+            <!-- About Card -->
+            <div class="sidebar-card">
+              <h4 class="sidebar-title">About</h4>
+              <p class="text-muted">
+                Welcome to our modern blog where we share insights, stories, and inspiration. 
+                Join our community of curious minds exploring the world of design, technology, and creativity.
+              </p>
+            </div>
+
+            <!-- Recent Posts -->
+            <div class="sidebar-card">
+              <h4 class="sidebar-title">Recent Posts</h4>
+              <div>
+                <a href="#" class="recent-post-item">
+                  <svg class="recent-post-img" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100%" height="100%" fill="#6366f1"></rect>
+                  </svg>
+                  <div>
+                    <div class="recent-post-title">Creative Typography Trends</div>
+                    <div class="recent-post-date">2 days ago</div>
+                  </div>
+                </a>
+                <a href="#" class="recent-post-item">
+                  <svg class="recent-post-img" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100%" height="100%" fill="#8b5cf6"></rect>
+                  </svg>
+                  <div>
+                    <div class="recent-post-title">Accessibility Best Practices</div>
+                    <div class="recent-post-date">5 days ago</div>
+                  </div>
+                </a>
+                <a href="#" class="recent-post-item">
+                  <svg class="recent-post-img" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100%" height="100%" fill="#ec4899"></rect>
+                  </svg>
+                  <div>
+                    <div class="recent-post-title">Mobile-First Design Strategy</div>
+                    <div class="recent-post-date">1 week ago</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Archives -->
+            <div class="sidebar-card">
+              <h4 class="sidebar-title">Archives</h4>
+              <ul class="list-unstyled">
+                <li class="mb-2"><a href="#" class="footer-link d-block">January 2024</a></li>
+                <li class="mb-2"><a href="#" class="footer-link d-block">December 2023</a></li>
+                <li class="mb-2"><a href="#" class="footer-link d-block">November 2023</a></li>
+                <li class="mb-2"><a href="#" class="footer-link d-block">October 2023</a></li>
+              </ul>
+            </div>
+
+            <!-- Social -->
+            <div class="sidebar-card">
+              <h4 class="sidebar-title">Connect</h4>
+              <ul class="list-unstyled">
+                <li class="mb-2"><a href="#" class="footer-link d-block">GitHub →</a></li>
+                <li class="mb-2"><a href="#" class="footer-link d-block">Twitter →</a></li>
+                <li class="mb-2"><a href="#" class="footer-link d-block">LinkedIn →</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="modern-footer">
+      <div class="container text-center">
+        <p class="mb-3">
+          Crafted with ❤️ using <a href="https://getbootstrap.com/" class="footer-link">Bootstrap</a>
+        </p>
+        <p class="mb-0 text-muted">
+          <a href="#" class="footer-link">Back to top ↑</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src={% static "js/bootstrap.bundle.min.js" %}></script>
+  </body>
+  {% endblock  %} {% endcomment %}
+{% comment %} </html> {% endcomment %}
+
+
+
+{% block title %}Home - My Blog{% endblock %}
+
+{% block content %}
+
+  <div class="p-4 p-md-5 mb-4 rounded text-body-emphasis bg-body-secondary">
+    <div class="col-lg-6 px-0">
+      <h1 class="display-4 fst-italic">Welcome to my Blog</h1>
+      <p class="lead my-3">This is the home page content where your featured posts will appear.</p>
+    </div>
+  </div>
+
+  <div class="row g-5">
+    <div class="col-md-8">
+      <h3 class="pb-4 mb-4 fst-italic border-bottom">Latest Posts</h3>
+      <article class="blog-post">
+        <h2>New Python Tutorial</h2>
+        <p class="blog-post-meta">January 1, 2026 by <a href="#">Durgesh</a></p>
+        <p>Today we are exploring Django and template inheritance...</p>
+      </article>
+    </div>
+  </div>
+{% endblock %}
